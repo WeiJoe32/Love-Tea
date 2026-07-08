@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  (function () {
+    var m = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var noanim = /[?&]noanim\b/.test(location.search);
+    if (m || noanim) document.documentElement.classList.add('no-anim');
+  })();
+</script>
+<title>Love Tea Cafe · Bukit Merah</title>
+<meta name="description" content="Love Tea Cafe — bakery, bubble tea &amp; kopi at Bukit Merah Central. Tap to see the menu, order on WhatsApp, or get directions.">
+<link rel="icon" href="assets/favicon.svg">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          green: { 950: '#122b0e', 900: '#1c3f16', 700: '#2e5d24', 500: '#4a8c3c', 100: '#e8f2e4' },
+          cream: '#faf7f0',
+          ink: '#1a241a'
+        }
+      }
+    }
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream text-ink">
+
+<!-- ============ HERO (100svh cinematic) ============ -->
+<section id="top" class="relative min-h-[100svh] flex flex-col overflow-hidden" style="background:var(--green-950)">
+
+  <!-- fallback botanical ambience (shows through when photos are absent/404) -->
+  <div class="hero-ambience" aria-hidden="true">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+  </div>
+
+  <!-- rotating hero photos (crossfade handled by inline glue JS) -->
+  <img src="assets/hero-1.jpg" alt="" class="hero-photo" onerror="this.style.display='none'">
+  <img src="assets/hero-2.jpg" alt="" class="hero-photo" onerror="this.style.display='none'">
+  <img src="assets/hero-3.jpg" alt="" class="hero-photo" onerror="this.style.display='none'">
+
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-blur-overlay" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="relative z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 py-4 md:py-6">
+    <a href="#top" class="flex items-center gap-2 animate-blur-fade-up" style="animation-delay:0ms">
+      <img src="assets/logo.png" alt="Love Tea Cafe" class="h-8 md:h-10 w-auto"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <span class="hidden items-center gap-2 text-white font-semibold text-base md:text-lg" style="display:none">
+        <i data-lucide="leaf" class="w-4 h-4 md:w-5 md:h-5"></i>
+        Love Tea <span lang="zh">爱心茶</span>
+      </span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-8 text-sm text-white">
+      <a href="#menu" class="hover:text-gray-300 transition-colors animate-blur-fade-up" style="animation-delay:100ms" data-i18n="nav_menu">Menu</a>
+      <a href="#actions" class="hover:text-gray-300 transition-colors animate-blur-fade-up" style="animation-delay:150ms" data-i18n="nav_order">Order</a>
+      <a href="#find" class="hover:text-gray-300 transition-colors animate-blur-fade-up" style="animation-delay:200ms" data-i18n="nav_find">Find Us</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button id="lang-toggle" type="button" class="liquid-glass flex items-center gap-2 rounded-full px-4 md:px-6 py-2 text-white text-sm font-medium animate-blur-fade-up" style="animation-delay:350ms">
+        <i data-lucide="languages" class="w-[18px] h-[18px]"></i>
+        <span class="lang-label">EN</span>
+      </button>
+      <button id="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden liquid-glass w-10 h-10 rounded-full flex items-center justify-center animate-blur-fade-up" style="animation-delay:350ms">
+        <i data-lucide="menu" class="hamburger-icon-menu w-5 h-5 text-white"></i>
+        <i data-lucide="x" class="hamburger-icon-close w-5 h-5 text-white"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu" class="lg:hidden absolute left-0 right-0 z-40">
+    <nav class="border-t border-b border-white/10 shadow-2xl px-3 py-3 flex flex-col gap-1">
+      <a href="#menu" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-white/5 text-white transition-colors" style="transition-delay:0ms" data-i18n="nav_menu">Menu</a>
+      <a href="#actions" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-white/5 text-white transition-colors" style="transition-delay:60ms" data-i18n="nav_order">Order</a>
+      <a href="#find" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-white/5 text-white transition-colors" style="transition-delay:120ms" data-i18n="nav_find">Find Us</a>
+    </nav>
+  </div>
+
+  <!-- HERO CONTENT -->
+  <div class="relative z-10 flex-1 flex flex-col justify-end px-4 sm:px-6 md:px-12 pb-8 md:pb-16">
+
+    <div class="flex flex-wrap items-center gap-3 sm:gap-6 mb-6 md:mb-8 text-xs sm:text-sm text-white animate-blur-fade-up" style="animation-delay:300ms">
+      <a href="https://maps.app.goo.gl/o5TVLdFAW9Ypamcv7" target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-gray-300 transition-colors">
+        <i data-lucide="star" class="w-4 h-4 fill-white"></i>
+        <span data-i18n="reviews_label">4.2 · 37 Google reviews</span>
+      </a>
+      <span id="open-chip" class="flex items-center gap-1.5">
+        <span class="open-chip-dot"></span>
+        <i data-lucide="clock" class="w-4 h-4"></i>
+        <span class="open-chip-text">Open now · till 9:30pm</span>
+      </span>
+      <span class="flex items-center gap-1.5">
+        <i data-lucide="map-pin" class="w-4 h-4"></i>
+        Bukit Merah Central
+      </span>
+    </div>
+
+    <p class="hero-tagline text-xs sm:text-sm uppercase tracking-widest mb-2 md:mb-3 animate-blur-fade-up" style="animation-delay:380ms" data-i18n="hero_tagline">Love Tea Cafe · Bukit Merah</p>
+
+    <h1 class="tracking-tightest text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white mb-4 md:mb-6 animate-blur-fade-up" style="animation-delay:400ms" data-i18n="hero_title">Fresh bakes. Real tea.</h1>
+
+    <p class="text-base sm:text-lg md:text-xl text-gray-300 mb-6 md:mb-12 max-w-2xl animate-blur-fade-up" style="animation-delay:500ms" data-i18n="hero_sub">Kaya puffs, layer cakes, bubble tea and kopi — baked and brewed daily since morning.</p>
+
+    <div class="flex flex-wrap gap-3 sm:gap-4">
+      <a href="#menu" class="hero-cta-primary inline-flex items-center gap-2 rounded-full font-medium px-6 sm:px-8 py-2.5 sm:py-3 animate-blur-fade-up" style="animation-delay:600ms">
+        <span data-i18n="btn_view_menu">View Menu</span>
+        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+      </a>
+      <a href="#actions" class="js-wa liquid-glass inline-flex items-center gap-2 rounded-full font-medium px-6 sm:px-8 py-2.5 sm:py-3 text-white animate-blur-fade-up" style="animation-delay:700ms">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span data-i18n="btn_whatsapp">Order on WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section id="menu" class="relative py-16 md:py-24 px-4 sm:px-6 md:px-12 bg-cream">
+  <div class="max-w-2xl mx-auto text-center mb-8 md:mb-12">
+    <h2 class="text-3xl md:text-4xl font-semibold mb-2 text-green-900" data-i18n="menu_title">Menu</h2>
+    <p class="text-sm text-gray-500" data-i18n="menu_live_note">Prices may change — freshly updated from the shop.</p>
+  </div>
+
+  <div id="menu-chips" class="sticky top-0 z-30 bg-cream/90 backdrop-blur-sm flex gap-2 overflow-x-auto py-3 mb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0"></div>
+
+  <div id="menu-root" class="max-w-2xl mx-auto"></div>
+</section>
+
+<!-- ============ ACTIONS ============ -->
+<section id="actions" class="bg-white py-16 md:py-24 px-4 sm:px-6 md:px-12">
+  <h2 class="text-3xl md:text-4xl font-semibold text-center mb-8 md:mb-10 text-green-900" data-i18n="actions_title">Order &amp; find us</h2>
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+    <a id="btn-wa" href="#" class="action-card">
+      <i data-lucide="message-circle" class="action-icon"></i>
+      <span data-i18n="btn_whatsapp">Order on WhatsApp</span>
+    </a>
+    <a id="btn-review" href="#" class="action-card">
+      <i data-lucide="star" class="action-icon"></i>
+      <span data-i18n="btn_review">Leave a review</span>
+    </a>
+    <a id="btn-maps" href="#" class="action-card">
+      <i data-lucide="navigation" class="action-icon"></i>
+      <span data-i18n="btn_directions">Get directions</span>
+    </a>
+    <a id="btn-grab" href="#" class="action-card">
+      <i data-lucide="shopping-bag" class="action-icon"></i>
+      <span data-i18n="btn_grab">Order on GrabFood</span>
+    </a>
+    <a id="btn-call" href="tel:" class="action-card">
+      <i data-lucide="phone" class="action-icon"></i>
+      <span data-i18n="btn_call">Call the shop</span>
+    </a>
+    <a id="btn-fb" href="#" class="action-card">
+      <i data-lucide="facebook" class="action-icon"></i>
+      <span data-i18n="btn_fb">Facebook</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FIND US ============ -->
+<section id="find" class="py-16 md:py-24 px-4 sm:px-6 md:px-12 bg-cream">
+  <div class="max-w-xl mx-auto text-center">
+    <h2 class="text-3xl md:text-4xl font-semibold mb-8 text-green-900" data-i18n="find_title">Find us</h2>
+
+    <div class="mb-6">
+      <p class="flex items-center justify-center gap-2 text-base font-medium mb-1">
+        <i data-lucide="map-pin" class="w-4 h-4 text-green-700"></i>
+        <span data-i18n="address_line">166 Bukit Merah Central, Singapore 150166</span>
+      </p>
+      <p class="text-sm text-gray-500" data-i18n="landmark">Floor 1, Bukit Merah Town Centre — behind NTUC</p>
+    </div>
+
+    <div class="mb-8">
+      <p class="flex items-center justify-center gap-2 text-base font-medium mb-1">
+        <i data-lucide="clock" class="w-4 h-4 text-green-700"></i>
+        <span data-i18n="hours_title">Opening hours</span>
+      </p>
+      <p class="text-sm text-gray-500" data-i18n="hours_daily">Daily · 7:15am – 9:30pm</p>
+    </div>
+
+    <a href="https://maps.app.goo.gl/o5TVLdFAW9Ypamcv7" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium text-white bg-green-700">
+      <i data-lucide="navigation" class="w-4 h-4"></i>
+      <span data-i18n="btn_directions">Get directions</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="py-10 px-4 sm:px-6 md:px-12 text-center pb-24 md:pb-10" style="background:var(--green-950); color:rgba(255,255,255,.6)">
+  <p class="text-sm mb-2" data-i18n="footer_tagline">Baked fresh, brewed with love.</p>
+  <a href="https://weijoe32.github.io/Reruto/" target="_blank" rel="noopener" class="text-xs underline hover:text-white transition-colors" data-i18n="footer_by">Site by Reruto</a>
+</footer>
+
+<!-- ============ STICKY BOTTOM ACTION BAR (mobile only) ============ -->
+<div class="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-3 bg-white/95 backdrop-blur border-t border-black/10 md:hidden" style="padding-bottom:env(safe-area-inset-bottom)">
+  <a id="bar-wa" href="#" class="bottom-bar-btn flex flex-col items-center justify-center gap-0.5 text-xs font-medium">
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    WhatsApp
+  </a>
+  <a id="bar-call" href="tel:" class="bottom-bar-btn flex flex-col items-center justify-center gap-0.5 text-xs font-medium border-l border-r border-black/10">
+    <i data-lucide="phone" class="w-5 h-5"></i>
+    Call
+  </a>
+  <a id="bar-maps" href="#" class="bottom-bar-btn flex flex-col items-center justify-center gap-0.5 text-xs font-medium">
+    <i data-lucide="navigation" class="w-5 h-5"></i>
+    Directions
+  </a>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script defer src="i18n.js"></script>
+<script defer src="menu.js"></script>
+<script defer src="app.js"></script>
+<script>
+  // ---- tiny inline glue this agent owns: lucide init, hamburger mirror, hero crossfade, wa delegation ----
+  lucide.createIcons();
+
+  var hamburgerBtn = document.getElementById('hamburger');
+  if (hamburgerBtn) {
+    hamburgerBtn.addEventListener('click', function () {
+      hamburgerBtn.classList.toggle('open');
+    });
+  }
+
+  document.querySelectorAll('.js-wa').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      var target = document.getElementById('btn-wa');
+      if (target && target !== el) {
+        e.preventDefault();
+        target.click();
+      }
+    });
+  });
+
+  (function () {
+    var photos = Array.prototype.slice.call(document.querySelectorAll('.hero-photo'));
+    if (!photos.length) return;
+    function firstVisible() {
+      for (var i = 0; i < photos.length; i++) { if (photos[i].style.display !== 'none') return i; }
+      return -1;
+    }
+    var current = firstVisible();
+    if (current !== -1) photos[current].classList.add('active');
+    var noAnim = document.documentElement.classList.contains('no-anim');
+    if (photos.length > 1 && !noAnim) {
+      setInterval(function () {
+        var next = -1;
+        for (var step = 1; step <= photos.length; step++) {
+          var candidate = (current + step) % photos.length;
+          if (photos[candidate].style.display !== 'none') { next = candidate; break; }
+        }
+        if (next !== -1 && next !== current) {
+          if (current !== -1) photos[current].classList.remove('active');
+          photos[next].classList.add('active');
+          current = next;
+        }
+      }, 7000);
+    }
+  })();
+</script>
+</body>
+</html>

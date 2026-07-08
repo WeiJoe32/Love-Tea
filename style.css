@@ -1,0 +1,230 @@
+/* style.css — Love Tea Cafe
+ * Design tokens, liquid-glass, blurFadeUp, hero cinematic layers, Ken Burns,
+ * menu markup styling (contract-emitted by app.js), sticky bar, reduced-motion.
+ * Colors flow from the :root vars below — change them, everything follows.
+ */
+
+:root {
+  --green-950: #122b0e;
+  --green-900: #1c3f16;
+  --green-700: #2e5d24;
+  --green-500: #4a8c3c;
+  --green-100: #e8f2e4;
+  --cream: #faf7f0;
+  --ink: #1a241a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+html.no-anim {
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+/* ============ Liquid glass (exact spec) ============ */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ============ Entrance animation (exact spec) ============ */
+@keyframes blurFadeUp {
+  from { opacity: 0; filter: blur(20px); transform: translateY(40px); }
+  to   { opacity: 1; filter: blur(0);     transform: translateY(0); }
+}
+.animate-blur-fade-up {
+  opacity: 0;
+  animation: blurFadeUp 1s ease-out forwards;
+}
+
+/* ============ Hero ============ */
+.hero-tagline { color: rgba(232, 242, 228, 0.85); }
+.tracking-tightest { letter-spacing: -0.04em; }
+
+.hero-ambience { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hero-blob { position: absolute; border-radius: 50%; opacity: 0.4; }
+.hero-blob-1 { width: 60vw; height: 60vw; left: -15vw; top: -12vw; background: radial-gradient(circle, var(--green-700), transparent 65%); }
+.hero-blob-2 { width: 50vw; height: 50vw; right: -15vw; top: 20vh; background: radial-gradient(circle, var(--green-500), transparent 65%); }
+.hero-blob-3 { width: 42vw; height: 42vw; left: 22vw; bottom: -16vw; background: radial-gradient(circle, var(--green-700), transparent 65%); }
+.hero-blob-1 { animation: blobDrift1 22s ease-in-out infinite alternate; }
+.hero-blob-2 { animation: blobDrift2 26s ease-in-out infinite alternate; }
+.hero-blob-3 { animation: blobDrift3 19s ease-in-out infinite alternate; }
+@keyframes blobDrift1 { from { transform: translate(0, 0); } to { transform: translate(6vw, 4vh); } }
+@keyframes blobDrift2 { from { transform: translate(0, 0); } to { transform: translate(-5vw, -5vh); } }
+@keyframes blobDrift3 { from { transform: translate(0, 0); } to { transform: translate(4vw, -4vh); } }
+
+.hero-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0; z-index: 0;
+  transition: opacity 1.2s ease;
+  animation: kenBurns 14s ease-in-out infinite alternate;
+}
+.hero-photo.active { opacity: 1; }
+@keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+.hero-scrim {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(rgba(18, 43, 14, 0.35), rgba(18, 43, 14, 0.55));
+}
+
+.hero-blur-overlay {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 45%);
+  mask-image: linear-gradient(to top, black 0%, transparent 45%);
+}
+
+/* ============ Navbar / hamburger ============ */
+#hamburger { position: relative; }
+#hamburger .hamburger-icon-menu,
+#hamburger .hamburger-icon-close {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+#hamburger .hamburger-icon-close {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-180deg) scale(0.5);
+}
+#hamburger.open .hamburger-icon-menu {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(180deg) scale(0.5);
+}
+#hamburger.open .hamburger-icon-close {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(0deg) scale(1);
+}
+
+/* ============ Mobile menu ============ */
+#mobile-menu {
+  top: 72px;
+  transform: translateY(-16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+  background: rgba(28, 63, 22, 0.95);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+#mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-nav-link {
+  transform: translateX(-12px);
+  opacity: 0;
+  transition: transform 0.4s ease-out, opacity 0.4s ease-out, background-color 0.2s;
+}
+#mobile-menu.open .mobile-nav-link {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* ============ Open-now chip ============ */
+#open-chip { color: #fff; }
+.open-chip-dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; display: inline-block; }
+#open-chip.open .open-chip-dot { background: #4ade80; }
+#open-chip.closed .open-chip-dot { background: #f59e0b; }
+
+/* ============ Hero CTAs ============ */
+.hero-cta-primary { background: #fff; color: var(--green-900); }
+.hero-cta-primary:hover { background: #e5e5e5; }
+
+/* ============ Menu section (light, contract markup) ============ */
+#menu-chips { scrollbar-width: none; }
+#menu-chips::-webkit-scrollbar { display: none; }
+.menu-chip {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  border-radius: 9999px; border: 1px solid var(--green-700);
+  padding: 0.375rem 1rem; font-size: 0.875rem; color: var(--green-700);
+  text-decoration: none; flex: 0 0 auto;
+  transition: background-color 0.2s, color 0.2s;
+}
+.menu-chip:hover, .menu-chip.active {
+  background: var(--green-700); color: #fff;
+}
+
+.menu-category { max-width: 42rem; margin: 0 auto 2.5rem; }
+.menu-category-title {
+  font-weight: 600; color: var(--green-700);
+  text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem;
+  border-bottom: 1px solid rgba(46, 93, 36, 0.25);
+  padding-bottom: 0.5rem; margin-bottom: 0.75rem;
+}
+.menu-list { list-style: none; margin: 0; padding: 0; }
+.menu-item {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 0.625rem 0; gap: 0.5rem;
+}
+.menu-item-name {
+  display: flex; align-items: flex-end; overflow: hidden;
+  flex: 1 1 auto; color: var(--ink);
+}
+.menu-item-name::after {
+  content: "........................................................................................................................";
+  padding-left: 0.25em;
+  color: rgba(26, 36, 26, 0.35);
+  letter-spacing: 2px;
+}
+.menu-item-price {
+  flex: 0 0 auto; padding-left: 0.5em; font-weight: 500;
+  color: var(--green-900); white-space: nowrap;
+}
+
+/* ============ Actions grid ============ */
+.action-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.5rem; padding: 1.1rem 0.5rem; border-radius: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.08); background: #fff;
+  text-decoration: none; color: var(--ink); font-size: 0.85rem; font-weight: 500;
+  text-align: center; transition: box-shadow 0.2s, transform 0.2s;
+}
+.action-card:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
+.action-icon { width: 22px; height: 22px; color: var(--green-700); }
+
+/* ============ Sticky bottom bar ============ */
+.bottom-bar-btn { height: 56px; color: var(--green-900); }
+
+/* ============ Reduced motion / ?noanim (global safety net) ============ */
+html.no-anim *,
+html.no-anim *::before,
+html.no-anim *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

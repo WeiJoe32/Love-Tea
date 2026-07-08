@@ -1,0 +1,4 @@
+Drop these files here:
+- logo.png (the green leaf logo — transparent background if possible)
+- hero-1.jpg, hero-2.jpg, hero-3.jpg (shop/food photos for the hero background, each compressed to ~200 KB)
+The site works without them (text wordmark + green gradient fallback), but looks much better with them.
