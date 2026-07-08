@@ -28,7 +28,7 @@ window.I18N = {
 
     // menu
     menu_title: 'Menu',
-    menu_live_note: 'Prices may change — freshly updated from the shop.',
+    menu_live_note: 'Updated live from the shop. Drink prices: Hot M / L · Iced.',
 
     // action buttons
     actions_title: 'Order & find us',
@@ -71,7 +71,7 @@ window.I18N = {
     reviews_label: '街坊都爱',
 
     menu_title: '菜单',
-    menu_live_note: '价格如有变动，以店内为准 —— 菜单每日更新。',
+    menu_live_note: '菜单实时更新。饮料价格：热 中杯/大杯 · 冰。',
 
     actions_title: '点餐 · 找到我们',
     btn_whatsapp: '用 WhatsApp 点餐',
@@ -94,14 +94,19 @@ window.I18N = {
 };
 
 // Display order of menu categories. Unknown categories from the sheet append after these.
-window.CATEGORY_ORDER = ['bakery', 'cakes', 'bubble-tea', 'kopi', 'drinks', 'waffles'];
+// Matches the shop's real counter signs: Waffle Menu + Traditional Beverages (Coffee/Tea/Milo/Nescafe).
+window.CATEGORY_ORDER = ['bakery', 'cakes', 'waffles', 'bubble-tea', 'coffee', 'tea', 'milo', 'nescafe', 'kopi', 'drinks'];
 
 // Category heading labels per language.
 window.CATEGORY_LABELS = {
   bakery: { en: 'Bakery', zh: '面包糕点' },
   cakes: { en: 'Cakes', zh: '蛋糕' },
+  waffles: { en: 'Waffles', zh: '华夫饼' },
   'bubble-tea': { en: 'Bubble Tea', zh: '珍珠奶茶' },
+  coffee: { en: 'Coffee', zh: '咖啡' },
+  tea: { en: 'Tea', zh: '茶' },
+  milo: { en: 'Milo', zh: '美禄' },
+  nescafe: { en: 'Nescafe', zh: '雀巢咖啡' },
   kopi: { en: 'Kopi & Teh', zh: '咖啡·茶' },
-  drinks: { en: 'Drinks', zh: '饮料' },
-  waffles: { en: 'Waffles', zh: '松饼' }
+  drinks: { en: 'Drinks', zh: '饮料' }
 };

@@ -8,8 +8,11 @@
  *   3. Silently re-render only if the data actually changed. Sheets being down never blanks the UI.
  */
 
-// Paste the "Publish to web → CSV" URL of the love-tea tab here.
-const SHEET_CSV_URL = '';  // TODO: paste published-to-web CSV URL (pub?gid=...&single=true&output=csv)
+// Live menu source: the Google Sheet's CSV export (sheet is link-shared "anyone can view").
+// Serves Access-Control-Allow-Origin: * (verified 2026-07-08) and reflects edits instantly.
+// NOTE: if link-sharing is ever turned off, this fetch fails and the site quietly falls
+// back to FALLBACK_MENU below — re-enable sharing or switch to a "Publish to web" pub URL.
+const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1fNoxj0KoQx0_4evme_JiYMwZbF3eCCb21zDToPhiblI/export?format=csv&gid=0';
 
 // localStorage keys
 const LS_CSV = 'lt_menu_csv';
@@ -188,35 +191,69 @@ function parseMenuCSV(text) {
 
 /* ------------------------------------------------------------------ *
  * FALLBACK_MENU — shown when the sheet is unreachable and there is no cache.
- * PLACEHOLDER PRICES — replace with real menu (or just publish the sheet).
+ * Snapshot of the real shop menu (drink/waffle prices from counter signs,
+ * 2026-07-08). Bakery/cakes/bubble-tea prices pending — blank until Wei Jie
+ * fills them in the sheet; mirror them here afterwards.
  * ------------------------------------------------------------------ */
 window.FALLBACK_MENU = [
   { category: 'bakery', items: [
-    { name_en: 'Kaya Puff', name_zh: '咖椰角', price: '$1.20' },              // PLACEHOLDER PRICES — replace with real menu
-    { name_en: 'Curry Bun', name_zh: '咖喱面包', price: '$1.50' },            // PLACEHOLDER PRICES — replace with real menu
-    { name_en: 'Mushroom Cream Bun', name_zh: '蘑菇奶油面包', price: '$1.60' } // PLACEHOLDER PRICES — replace with real menu
+    { name_en: 'Kaya Puff', name_zh: '咖椰角', price: '' },
+    { name_en: 'Curry Bun', name_zh: '咖喱面包', price: '' },
+    { name_en: 'Mushroom Cream Bun', name_zh: '蘑菇奶油面包', price: '' },
+    { name_en: 'Butter Bread', name_zh: '牛油面包', price: '' },
+    { name_en: 'Tornado', name_zh: '龙卷风', price: '' }
   ]},
   { category: 'cakes', items: [
-    { name_en: 'Jagung Layer Cake', name_zh: '玉米千层糕', price: '$2.00' },  // PLACEHOLDER PRICES — replace with real menu
-    { name_en: 'Cheese Layer Cake', name_zh: '芝士千层糕', price: '$2.00' },  // PLACEHOLDER PRICES — replace with real menu
-    { name_en: 'Pandan Chiffon', name_zh: '班兰戚风', price: '$1.50' }        // PLACEHOLDER PRICES — replace with real menu
-  ]},
-  { category: 'bubble-tea', items: [
-    { name_en: 'Hazelnut Milk Tea', name_zh: '榛果奶茶', price: '$2.80' },    // PLACEHOLDER PRICES — replace with real menu
-    { name_en: 'Grass Jelly Milk Tea', name_zh: '仙草奶茶', price: '$2.80' }  // PLACEHOLDER PRICES — replace with real menu
-  ]},
-  { category: 'kopi', items: [
-    { name_en: 'Kopi', name_zh: '咖啡', price: '$1.20' },                     // PLACEHOLDER PRICES — replace with real menu
-    { name_en: 'Kopi C', name_zh: '咖啡C', price: '$1.40' },                  // PLACEHOLDER PRICES — replace with real menu
-    { name_en: 'Teh', name_zh: '茶', price: '$1.20' }                        // PLACEHOLDER PRICES — replace with real menu
-  ]},
-  { category: 'drinks', items: [
-    { name_en: 'Ai-Yu Ice Tea', name_zh: '爱玉冰茶', price: '$2.50' },        // PLACEHOLDER PRICES — replace with real menu
-    { name_en: 'Soybean Milk', name_zh: '豆浆', price: '$1.50' },             // PLACEHOLDER PRICES — replace with real menu
-    { name_en: 'Soybean Curd', name_zh: '豆花', price: '$1.50' }             // PLACEHOLDER PRICES — replace with real menu
+    { name_en: 'Jagung Layer Cake', name_zh: '玉米千层糕', price: '' },
+    { name_en: 'Cheese Layer Cake', name_zh: '芝士千层糕', price: '' },
+    { name_en: 'Pandan Chiffon', name_zh: '班兰戚风', price: '' }
   ]},
   { category: 'waffles', items: [
-    { name_en: 'Waffle', name_zh: '松饼', price: '$2.00' }                    // PLACEHOLDER PRICES — replace with real menu
+    { name_en: 'Plain Waffle', name_zh: '原味华夫饼', price: '$2.00' },
+    { name_en: 'Nutella Waffle', name_zh: '巧克力榛子酱华夫饼', price: '$3.00' },
+    { name_en: 'Lotus Biscoff Waffle', name_zh: 'Lotus Biscoff 华夫饼', price: '$3.00' },
+    { name_en: 'Waffle · 1 Flavor', name_zh: '华夫饼 · 一个馅料', price: '$2.50' },
+    { name_en: 'Waffle · 2 Flavors', name_zh: '华夫饼 · 两个馅料', price: '$3.00' },
+    { name_en: 'Flavors: Kaya, Red Bean, Peanut, Cheese, Butter, Strawberry, Chocolate, Blueberry', name_zh: '馅料：咖椰、红豆、花生、芝士片、牛油、草莓、巧克力、蓝莓', price: '' }
+  ]},
+  { category: 'bubble-tea', items: [
+    { name_en: 'Hazelnut Milk Tea', name_zh: '榛果奶茶', price: '' },
+    { name_en: 'Grass Jelly Milk Tea', name_zh: '仙草奶茶', price: '' }
+  ]},
+  { category: 'coffee', items: [
+    { name_en: 'Coffee O', name_zh: '咖啡乌', price: 'Hot $1.50 / $1.90 · Iced $2.20' },
+    { name_en: 'Coffee', name_zh: '咖啡', price: 'Hot $1.60 / $2.00 · Iced $2.30' },
+    { name_en: 'Yuan Yang', name_zh: '鸳鸯', price: 'Hot $1.60 / $2.00 · Iced $2.30' },
+    { name_en: 'Coffee C', name_zh: '咖啡丝', price: 'Hot $1.70 / $2.10 · Iced $2.40' },
+    { name_en: 'Three Layer Coffee', name_zh: '三色咖啡', price: 'Iced $2.80' },
+    { name_en: 'Coffee Ais Cin Cau', name_zh: '仙草冰咖啡', price: 'Iced $3.20' }
+  ]},
+  { category: 'tea', items: [
+    { name_en: 'Chinese Tea', name_zh: '中国茶', price: 'Hot $1.50 / $1.90' },
+    { name_en: 'Tea O', name_zh: '茶乌', price: 'Hot $1.50 / $1.90 · Iced $2.20' },
+    { name_en: 'Tea', name_zh: '奶茶', price: 'Hot $1.60 / $2.00 · Iced $2.30' },
+    { name_en: 'Tea C', name_zh: '奶茶丝', price: 'Hot $1.70 / $2.10 · Iced $2.40' },
+    { name_en: 'Lemon Tea', name_zh: '柠檬茶', price: 'Hot $1.80 / $2.20 · Iced $2.50' },
+    { name_en: 'Honey Lemon', name_zh: '蜂蜜柠檬', price: 'Hot $1.80 / $2.20 · Iced $2.50' },
+    { name_en: 'Tea O Lime', name_zh: '酸柑茶', price: 'Hot $1.80 / $2.20 · Iced $2.50' },
+    { name_en: 'Three Layer Tea', name_zh: '三色茶', price: 'Iced $2.80' },
+    { name_en: 'Tea Ais Cin Cau', name_zh: '仙草冰奶茶', price: 'Iced $3.20' }
+  ]},
+  { category: 'milo', items: [
+    { name_en: 'Milo O', name_zh: '美禄乌', price: 'Hot $1.90 / $2.30 · Iced $2.60' },
+    { name_en: 'Milo', name_zh: '美禄', price: 'Hot $1.90 / $2.30 · Iced $2.60' },
+    { name_en: 'Milo C', name_zh: '美禄丝', price: 'Hot $2.00 / $2.40 · Iced $2.70' },
+    { name_en: 'Milo Dinosaur', name_zh: '恐龙美禄', price: 'Iced $3.10' }
+  ]},
+  { category: 'nescafe', items: [
+    { name_en: 'Nescafe O', name_zh: '雀巢咖啡乌', price: 'Hot $1.60 / $2.00 · Iced $2.30' },
+    { name_en: 'Nescafe', name_zh: '雀巢咖啡', price: 'Hot $1.70 / $2.10 · Iced $2.40' },
+    { name_en: 'Nescafe C', name_zh: '雀巢咖啡丝', price: 'Hot $1.80 / $2.20 · Iced $2.50' }
+  ]},
+  { category: 'drinks', items: [
+    { name_en: 'Ai-Yu Ice Tea', name_zh: '爱玉冰茶', price: '' },
+    { name_en: 'Soybean Milk', name_zh: '豆浆', price: '' },
+    { name_en: 'Soybean Curd', name_zh: '豆花', price: '' }
   ]}
 ];
 
