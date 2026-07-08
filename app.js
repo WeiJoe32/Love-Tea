@@ -99,7 +99,44 @@ window.CONFIG = {
     return slug || '';
   }
 
-  // Emits the exact contract markup into #menu-root.
+  // Lucide icon per category (unknown categories get a generic one).
+  var CAT_ICONS = {
+    bakery: 'croissant', cakes: 'cake-slice', waffles: 'grid-3x3',
+    'bubble-tea': 'cup-soda', coffee: 'coffee', tea: 'leaf',
+    milo: 'milk', nescafe: 'coffee', kopi: 'coffee', drinks: 'glass-water'
+  };
+
+  // The category label in the language the page is NOT currently showing.
+  function categoryLabelOther(slug) {
+    var lbl = CATEGORY_LABELS[slug];
+    var other = (currentLang === 'zh') ? 'en' : 'zh';
+    return (lbl && lbl[other]) ? lbl[other] : '';
+  }
+
+  // Price cell. "Hot $1.50 / $1.90 · Iced $2.20" becomes colored chips
+  // (red = hot, blue = iced — same coding as the shop's counter signs);
+  // plain prices render as before.
+  function priceNode(priceText) {
+    var price = document.createElement('span');
+    price.className = 'menu-item-price';
+    if (!priceText) return price;
+    if (/hot|iced/i.test(priceText)) {
+      priceText.split('·').forEach(function (part) {
+        part = part.trim();
+        if (!part) return;
+        var chip = document.createElement('span');
+        chip.className = 'price-chip ' +
+          (/^iced/i.test(part) ? 'iced' : (/^hot/i.test(part) ? 'hot' : 'plain'));
+        chip.textContent = part;
+        price.appendChild(chip);
+      });
+    } else {
+      price.textContent = priceText;
+    }
+    return price;
+  }
+
+  // Emits the menu card markup into #menu-root.
   function render(groups) {
     lastGroups = groups || [];
     var root = el('menu-root');
@@ -115,10 +152,32 @@ window.CONFIG = {
       section.className = 'menu-category';
       section.id = 'cat-' + group.category;
 
+      var head = document.createElement('div');
+      head.className = 'menu-category-head';
+
+      var iconWrap = document.createElement('span');
+      iconWrap.className = 'menu-cat-icon';
+      var icon = document.createElement('i');
+      icon.setAttribute('data-lucide', CAT_ICONS[group.category] || 'utensils');
+      iconWrap.appendChild(icon);
+
+      var titles = document.createElement('div');
+      titles.className = 'menu-category-titles';
       var h2 = document.createElement('h2');
       h2.className = 'menu-category-title';
       h2.textContent = categoryLabel(group.category);
-      section.appendChild(h2);
+      titles.appendChild(h2);
+      var subText = categoryLabelOther(group.category);
+      if (subText && subText !== h2.textContent) {
+        var sub = document.createElement('span');
+        sub.className = 'menu-category-sub';
+        sub.textContent = subText;
+        titles.appendChild(sub);
+      }
+
+      head.appendChild(iconWrap);
+      head.appendChild(titles);
+      section.appendChild(head);
 
       var ul = document.createElement('ul');
       ul.className = 'menu-list';
@@ -127,16 +186,16 @@ window.CONFIG = {
         var li = document.createElement('li');
         li.className = 'menu-item';
 
+        var nm = itemName(item);
+        // long name + no price = an info line (e.g. the waffle flavors list)
+        if (!item.price && nm.length > 30) li.className += ' menu-item-note';
+
         var name = document.createElement('span');
         name.className = 'menu-item-name';
-        name.textContent = itemName(item);   // textContent = auto-escaped
-
-        var price = document.createElement('span');
-        price.className = 'menu-item-price';
-        price.textContent = item.price || '';
+        name.textContent = nm;   // textContent = auto-escaped
 
         li.appendChild(name);
-        li.appendChild(price);
+        li.appendChild(priceNode(item.price || ''));
         ul.appendChild(li);
       });
 
@@ -145,6 +204,48 @@ window.CONFIG = {
     });
 
     renderChips(lastGroups);
+
+    // icons inside freshly-created cards
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      try { window.lucide.createIcons(); } catch (e) {}
+    }
+    setupReveal();
+    setupSpy();
+  }
+
+  // Cards fade up as they scroll into view (skipped under ?noanim / reduced motion).
+  function setupReveal() {
+    if (document.documentElement.classList.contains('no-anim')) return;
+    if (!('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    var cards = document.querySelectorAll('.menu-category');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.add('reveal');
+      obs.observe(cards[i]);
+    }
+  }
+
+  // Highlights the chip of the category currently in view.
+  var spyObs = null;
+  function setupSpy() {
+    if (!('IntersectionObserver' in window)) return;
+    if (spyObs) spyObs.disconnect();
+    spyObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var links = document.querySelectorAll('#menu-chips .menu-chip');
+        for (var i = 0; i < links.length; i++) {
+          links[i].classList.toggle('active',
+            links[i].getAttribute('href') === '#' + en.target.id);
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    var cards = document.querySelectorAll('.menu-category');
+    for (var i = 0; i < cards.length; i++) spyObs.observe(cards[i]);
   }
 
   // Category anchor chips built from the rendered groups.

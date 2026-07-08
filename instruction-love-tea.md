@@ -60,15 +60,29 @@ Sheet tab `love-tea`, columns (header names are load-bearing, order isn't):
 **Required element IDs (frontend provides, app.js wires):**
 `#lang-toggle` · `#open-chip` · `#menu-root` · `#menu-chips` (category chip row) · `#hamburger` · `#mobile-menu` · action buttons `#btn-wa #btn-review #btn-maps #btn-grab #btn-call #btn-fb` · sticky-bar duplicates `#bar-wa #bar-call #bar-maps`.
 
-**Menu markup emitted by app.js into `#menu-root`:**
+**Menu markup emitted by app.js into `#menu-root`** (v2 card design, 2026-07-08):
 ```html
-<section class="menu-category" id="cat-<slug>">
-  <h2 class="menu-category-title">…</h2>
+<section class="menu-category" id="cat-<slug>">           <!-- white card, scroll-reveal -->
+  <div class="menu-category-head">
+    <span class="menu-cat-icon"><i data-lucide="…"></i></span>
+    <div class="menu-category-titles">
+      <h2 class="menu-category-title">…</h2>               <!-- active language -->
+      <span class="menu-category-sub">…</span>             <!-- the other language -->
+    </div>
+  </div>
   <ul class="menu-list">
-    <li class="menu-item"><span class="menu-item-name">…</span><span class="menu-item-price">…</span></li>
+    <li class="menu-item">                                 <!-- + .menu-item-note for priceless info lines -->
+      <span class="menu-item-name">…</span>
+      <span class="menu-item-price">
+        <!-- plain text, OR colored chips: -->
+        <span class="price-chip hot">Hot $1.50 / $1.90</span>
+        <span class="price-chip iced">Iced $2.20</span>
+      </span>
+    </li>
   </ul>
 </section>
 ```
+Prices containing "Hot"/"Iced" are split on `·` into red/blue chips (mirrors the shop's counter signs). Category icons come from `CAT_ICONS` in `app.js`; scroll-spy highlights the active chip in `#menu-chips`.
 
 **`data-i18n` keys (frontend puts on elements, app.js swaps textContent):**
 `nav_menu, nav_order, nav_find, hero_tagline, hero_title, hero_sub, btn_view_menu, btn_whatsapp, btn_review, btn_directions, btn_grab, btn_call, btn_fb, chip_open, chip_closed, reviews_label, menu_title, menu_live_note, actions_title, hours_title, hours_daily, find_title, address_line, landmark, footer_tagline, footer_by`

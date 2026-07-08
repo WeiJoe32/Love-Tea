@@ -177,32 +177,71 @@ body {
   background: var(--green-700); color: #fff;
 }
 
-.menu-category { max-width: 42rem; margin: 0 auto 2.5rem; }
-.menu-category-title {
-  font-weight: 600; color: var(--green-700);
-  text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem;
-  border-bottom: 1px solid rgba(46, 93, 36, 0.25);
-  padding-bottom: 0.5rem; margin-bottom: 0.75rem;
+/* --- category cards --- */
+.menu-category {
+  max-width: 42rem; margin: 0 auto 1.25rem;
+  background: #fff;
+  border: 1px solid rgba(46, 93, 36, 0.12);
+  border-radius: 1.25rem;
+  box-shadow: 0 6px 24px -12px rgba(18, 43, 14, 0.18);
+  padding: 1.1rem 1.25rem 0.75rem;
+  scroll-margin-top: 4.75rem; /* anchor lands below the sticky chip row */
 }
+.menu-category-head {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding-bottom: 0.6rem; margin-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(46, 93, 36, 0.12);
+}
+.menu-cat-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; flex: 0 0 auto;
+  border-radius: 9999px; background: var(--green-100); color: var(--green-700);
+}
+.menu-cat-icon svg { width: 1.25rem; height: 1.25rem; }
+.menu-category-titles { display: flex; flex-direction: column; line-height: 1.25; }
+.menu-category-title {
+  font-weight: 600; font-size: 1.05rem; color: var(--green-900);
+}
+.menu-category-sub {
+  font-size: 0.75rem; color: rgba(46, 93, 36, 0.65); letter-spacing: 0.03em;
+}
+
+/* --- items --- */
 .menu-list { list-style: none; margin: 0; padding: 0; }
 .menu-item {
-  display: flex; align-items: flex-end; justify-content: space-between;
-  padding: 0.625rem 0; gap: 0.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.6rem 0; gap: 0.75rem;
 }
-.menu-item-name {
-  display: flex; align-items: flex-end; overflow: hidden;
-  flex: 1 1 auto; color: var(--ink);
-}
-.menu-item-name::after {
-  content: "........................................................................................................................";
-  padding-left: 0.25em;
-  color: rgba(26, 36, 26, 0.35);
-  letter-spacing: 2px;
-}
+.menu-item + .menu-item { border-top: 1px dashed rgba(26, 36, 26, 0.12); }
+.menu-item-name { flex: 1 1 auto; color: var(--ink); min-width: 0; }
 .menu-item-price {
-  flex: 0 0 auto; padding-left: 0.5em; font-weight: 500;
-  color: var(--green-900); white-space: nowrap;
+  flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 0.3rem;
+  justify-content: flex-end; align-items: center;
+  font-weight: 600; color: var(--green-900); text-align: right;
 }
+
+/* hot/iced chips — same color coding as the shop's counter signs */
+.price-chip {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  border-radius: 9999px; padding: 0.12rem 0.55rem;
+  font-size: 0.78rem; font-weight: 600;
+}
+.price-chip.hot   { color: #a63d24; background: #fbeae4; }
+.price-chip.iced  { color: #1d5f9e; background: #e7f1fb; }
+.price-chip.plain { color: var(--green-900); background: var(--green-100); }
+
+/* info line (e.g. waffle flavors list): quiet footnote, no price */
+.menu-item-note { padding: 0.5rem 0 0.65rem; }
+.menu-item-note .menu-item-name {
+  font-size: 0.8rem; font-style: italic; color: rgba(26, 36, 26, 0.6);
+}
+
+/* scroll reveal (skipped under .no-anim) */
+html:not(.no-anim) .menu-category.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+html:not(.no-anim) .menu-category.reveal.in { opacity: 1; transform: none; }
 
 /* ============ Actions grid ============ */
 .action-card {
